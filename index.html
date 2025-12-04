@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор букетов 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --primary-light: #A78BFA;
+            --secondary: #EC4899;
+            --accent: #10B981;
+            --light: #F9FAFB;
+            --dark: #1F2937;
+            --gray: #6B7280;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #e6e0ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flowers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .flower-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+
+        .flower-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .flower-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .flower-image-container {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e5e7eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .flower-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .flower-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        .price-input-container {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 8px 0;
+        }
+
+        .price-input {
+            width: 70px;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        .color-option {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: var(--dark);
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-top: 10px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .quantity-value {
+            font-weight: 600;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .bouquet-preview {
+            min-height: 400px;
+        }
+
+        .bouquet-items {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bouquet-item {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-quantity {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .remove-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .total-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(236, 72, 153, 0.1);
+            border-radius: 12px;
+        }
+
+        .packaging-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .packaging-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .packaging-option {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .packaging-option:hover {
+            border-color: var(--primary);
+        }
+
+        .packaging-option.selected {
+            border-color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .packaging-emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .custom-flower-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding: 20px 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state p {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Конструктор букетов</h1>
+            <p class="subtitle">Создайте уникальный букет с реальными фото цветов!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="section">
+                <h2 class="section-title">🎨 Выберите цветы</h2>
+                <div class="flowers-grid" id="flowersGrid"></div>
+
+                <div class="custom-flower-form">
+                    <h3 class="section-title">➕ Добавить свой цветок</h3>
+                    <div class="form-group">
+                        <label for="customName">Название цветка</label>
+                        <input type="text" id="customName" class="form-control" placeholder="Например: Тюльпан">
+                    </div>
+                    <div class="form-group">
+                        <label for="customColor">Цвет (HEX)</label>
+                        <input type="text" id="customColor" class="form-control" placeholder="#FF69B4">
+                    </div>
+                    <div class="form-group">
+                        <label for="customPrice">Цена за шт. (₽)</label>
+                        <input type="number" id="customPrice" class="form-control" placeholder="150" min="0" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="customQuantity">Количество</label>
+                        <input type="number" id="customQuantity" class="form-control" min="0" value="1">
+                    </div>
+                    <button id="addCustomFlower" class="btn btn-primary">Добавить цветок</button>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">💐 Ваш букет</h2>
+                <div class="bouquet-preview">
+                    <div class="bouquet-items" id="bouquetItems">
+                        <div class="empty-state">
+                            <div>🪴</div>
+                            <p>Ваш букет пока пуст. Добавьте цветы!</p>
+                        </div>
+                    </div>
+
+                    <div class="total-price" id="totalPrice">Итого: 0 ₽</div>
+
+                    <h3 class="section-title">🎁 Упаковка</h3>
+                    <div class="packaging-options" id="packagingOptions">
+                        <div class="packaging-option" data-packaging="paper" data-price="300">
+                            <div class="packaging-emoji">📄</div>
+                            <div>Упаковка (300 ₽)</div>
+                        </div>
+                        <div class="packaging-option" data-packaging="box" data-price="400">
+                            <div class="packaging-emoji">📦</div>
+                            <div>Коробка (400 ₽)</div>
+                        </div>
+                        <div class="packaging-option" data-packaging="bag" data-price="250">
+                            <div class="packaging-emoji">👜</div>
+                            <div>Сумка (250 ₽)</div>
+                        </div>
+                        <div class="packaging-option" data-packaging="basket" data-price="600">
+                            <div class="packaging-emoji">🧺</div>
+                            <div>Корзина (600 ₽)</div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="copyBouquet" class="btn btn-success">📋 Скопировать состав</button>
+                        <button id="randomBouquet" class="btn btn-warning">🎲 Случайный букет</button>
+                        <button id="clearBouquet" class="btn btn-danger">🗑️ Очистить всё</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification" id="notification"></div>
+        
+        <footer>
+            <p>Конструктор букетов | Создано с ❤️ для вашего бизнеса</p>
+        </footer>
+
+    <script>
+        const flowersData = [
+            { name: "Хризантема", image: "images/chrysanthemum.jpg", colors: ["#FFD700","#FFFFFF","#FF6347","#4169E1","#32CD32","#FF69B4"], price: 120 },
+            { name: "Альстромерия", image: "images/alstroemeria.jpg", colors: ["#FF69B4","#FFFFFF","#FFA500","#8B4513","#4169E1","#32CD32"], price: 180 },
+            { name: "Гвоздика", image: "images/carnation.jpg", colors: ["#FF6347","#FFFFFF","#FF69B4","#FFD700","#8B4513","#000000"], price: 80 },
+            { name: "Эустома", image: "images/eustoma.jpg", colors: ["#FFFFFF","#FF69B4","#87CEEB","#90EE90","#FFD700","#FF6347"], price: 200 },
+            { name: "Гиперикум", image: "images/hypericum.jpg", colors: ["#FFD700","#FFA500","#FF8C00","#8B4513"], price: 150 },
+            { name: "Орхидея", image: "images/orchid.jpg", colors: ["#FF69B4","#8A2BE2","#4169E1","#FFFFFF","#FFD700","#FF6347"], price: 300 },
+            { name: "Роза", image: "images/rose.jpg", colors: ["#FF6347","#FF69B4","#FFFFFF","#FFD700","#8B4513","#000000"], price: 250 },
+            { name: "Роза кустовая", image: "images/spray-rose.jpg", colors: ["#FF6347","#FF69B4","#FFFFFF","#FFD700","#90EE90","#87CEEB"], price: 220 },
+            { name: "Гелиантус (Подсолнух)", image: "images/sunflower.jpg", colors: ["#FFD700","#FFA500","#FF8C00"], price: 180 },
+            { name: "Гортензия", image: "images/hydrangea.jpg", colors: ["#87CEEB","#90EE90","#FF69B4","#FFFFFF","#FFD700"], price: 280 },
+            { name: "Гвоздика кустовая", image: "images/spray-carnation.jpg", colors: ["#FF6347","#FF69B4","#FFFFFF","#FFD700","#8B4513"], price: 100 },
+            { name: "Антиринум", image: "images/snapdragon.jpg", colors: ["#FF6347","#FFFFFF","#FF69B4","#FFD700","#8B4513"], price: 90 },
+            { name: "Матрикария", image: "images/chamomile.jpg", colors: ["#FFFFFF","#FFD700"], price: 70 },
+            { name: "Гипсофила", image: "images/gypsophila.jpg", colors: ["#FFFFFF","#FF69B4","#87CEEB","#90EE90"], price: 160 },
+            { name: "Эвкалипт", image: "images/eucalyptus.jpg", colors: ["#90EE90","#32CD32","#228B22","#006400"], price: 140 }
+        ];
+
+        let bouquet = [];
+        let selectedPackaging = null;
+        let packagingPrice = 0;
+        const notification = document.getElementById('notification');
+
+        function init() {
+            renderFlowers();
+            setupEventListeners();
+        }
+
+        function renderFlowers() {
+            const grid = document.getElementById('flowersGrid');
+            grid.innerHTML = '';
+            flowersData.forEach(flower => {
+                const card = document.createElement('div');
+                card.className = 'flower-card';
+                card.dataset.name = flower.name;
+                card.dataset.image = flower.image;
+                card.dataset.price = flower.price;
+                
+                let colorsHTML = '';
+                flower.colors.forEach(color => {
+                    colorsHTML += `<div class="color-option" style="background-color:${color}" data-color="${color}"></div>`;
+                });
+                
+                card.innerHTML = `
+                    <div class="flower-header">
+                        <div class="flower-image-container">
+                            <img src="${flower.image}" class="flower-image" loading="lazy">
+                        </div>
+                        <div class="flower-name">${flower.name}</div>
+                    </div>
+                    <div class="price-input-container">
+                        <input type="number" class="price-input" value="${flower.price}" min="0" data-name="${flower.name}">
+                        <span>₽/шт</span>
+                    </div>
+                    <div class="color-options">${colorsHTML}</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus" data-action="minus">-</button>
+                        <span class="quantity-value">0</span>
+                        <button class="quantity-btn plus" data-action="plus">+</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('color-option')) {
+                    const card = e.target.closest('.flower-card');
+                    card.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                }
+                
+                if (e.target.classList.contains('quantity-btn')) {
+                    const card = e.target.closest('.flower-card');
+                    const action = e.target.dataset.action;
+                    const qtyEl = card.querySelector('.quantity-value');
+                    let qty = parseInt(qtyEl.textContent);
+                    if (action === 'plus') qty++;
+                    else if (action === 'minus' && qty > 0) qty--;
+                    qtyEl.textContent = qty;
+                    
+                    const priceInput = card.querySelector('.price-input');
+                    const price = parseInt(priceInput.value) || 0;
+                    const color = card.querySelector('.color-option.selected')?.dataset.color || card.querySelector('.color-option').dataset.color;
+                    
+                    updateBouquet(card.dataset.name, card.dataset.image, color, qty, price);
+                }
+                
+                if (e.target.classList.contains('price-input')) {
+                    const price = parseInt(e.target.value) || 0;
+                    const name = e.target.dataset.name;
+                    bouquet.forEach(item => {
+                        if (item.name === name) item.price = price;
+                    });
+                    updateTotalPrice();
+                }
+                
+                if (e.target.closest('.packaging-option')) {
+                    const opt = e.target.closest('.packaging-option');
+                    document.querySelectorAll('.packaging-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selectedPackaging = opt.dataset.packaging;
+                    packagingPrice = parseInt(opt.dataset.price);
+                    updateTotalPrice();
+                }
+                
+                if (e.target.id === 'copyBouquet') copyBouquet();
+                if (e.target.id === 'randomBouquet') randomBouquet();
+                if (e.target.id === 'clearBouquet') clearBouquet();
+                if (e.target.id === 'addCustomFlower') addCustomFlower();
+            });
+        }
+
+        function updateBouquet(name, image, color, quantity, price) {
+            const idx = bouquet.findIndex(i => i.name === name && i.color === color);
+            if (quantity === 0) {
+                if (idx !== -1) bouquet.splice(idx, 1);
+            } else {
+                if (idx !== -1) {
+                    bouquet[idx].quantity = quantity;
+                    bouquet[idx].price = price;
+                } else {
+                    bouquet.push({ name, image, color, quantity, price });
+                }
+            }
+            renderBouquet();
+            updateTotalPrice();
+        }
+
+        function renderBouquet() {
+            const el = document.getElementById('bouquetItems');
+            if (bouquet.length === 0) {
+                el.innerHTML = `<div class="empty-state"><div>🪴</div><p>Ваш букет пока пуст.</p></div>`;
+                return;
+            }
+            el.innerHTML = '';
+            bouquet.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = 'bouquet-item';
+                div.innerHTML = `
+                    <div class="item-info">
+                        <div class="flower-image-container" style="width:35px;height:35px;">
+                            <img src="${item.image}" style="width:100%;height:100%;border-radius:8px;object-fit:cover;">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-quantity">${item.quantity} шт. × ${item.price} ₽</div>
+                        </div>
+                    </div>
+                    <button class="remove-btn" data-index="${i}">×</button>
+                `;
+                el.appendChild(div);
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    const i = parseInt(e.target.dataset.index);
+                    bouquet.splice(i, 1);
+                    renderBouquet();
+                    updateTotalPrice();
+                };
+            });
+        }
+
+        function updateTotalPrice() {
+            const total = bouquet.reduce((sum, item) => sum + item.quantity * item.price, 0) + packagingPrice;
+            document.getElementById('totalPrice').textContent = `Итого: ${total} ₽`;
+        }
+
+        function copyBouquet() {
+            if (bouquet.length === 0) return showNotification('Добавьте цветы!', 'warning');
+            const colorMap = { '#FF6347':'Красная', '#FF69B4':'Розовая', '#FFFFFF':'Белая', '#FFD700':'Жёлтая', '#8B4513':'Коричневая', '#000000':'Чёрная', '#87CEEB':'Голубая', '#90EE90':'Зелёная', '#FFA500':'Оранжевая', '#FF8C00':'Темно-оранжевая', '#32CD32':'Ярко-зелёная', '#228B22':'Тёмно-зелёная', '#006400':'Тёмно-зелёная', '#8B5CF6':'Пурпурная', '#4169E1':'Синяя', '#8A2BE2':'Фиолетовая' };
+            
+            let text = '🌸 Состав букета:\n\n';
+            bouquet.forEach(item => {
+                const color = colorMap[item.color] || 'Цвет';
+                text += `• ${item.name} (${color}) — ${item.quantity} шт. (${item.price} ₽/шт)\n`;
+            });
+            
+            const packMap = { 'paper':'Упаковка', 'box':'Коробка', 'bag':'Сумка', 'basket':'Корзина' };
+            text += `\n📦 Упаковка: ${selectedPackaging ? packMap[selectedPackaging] + ` (${packagingPrice} ₽)` : 'не выбрана'}`;
+            text += `\n\n💰 Итоговая стоимость: ${bouquet.reduce((s, i) => s + i.quantity * i.price, 0) + packagingPrice} ₽`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('Состав скопирован!', 'success');
+            }).catch(() => {
+                showNotification('Не удалось скопировать', 'warning');
+            });
+        }
+
+        function randomBouquet() {
+            bouquet = [];
+            const count = Math.floor(Math.random() * 4) + 3;
+            const selected = [];
+            while (selected.length < count) {
+                const f = flowersData[Math.floor(Math.random() * flowersData.length)];
+                if (!selected.some(x => x.name === f.name)) selected.push(f);
+            }
+            selected.forEach(f => {
+                bouquet.push({
+                    name: f.name,
+                    image: f.image,
+                    color: f.colors[Math.floor(Math.random() * f.colors.length)],
+                    quantity: Math.floor(Math.random() * 15) + 3,
+                    price: f.price
+                });
+            });
+            const packs = ['paper','box','bag','basket'];
+            const prices = {paper:300, box:400, bag:250, basket:600};
+            selectedPackaging = packs[Math.floor(Math.random() * packs.length)];
+            packagingPrice = prices[selectedPackaging];
+            document.querySelectorAll('.packaging-option').forEach(o => o.classList.remove('selected'));
+            document.querySelector(`[data-packaging="${selectedPackaging}"]`).classList.add('selected');
+            document.querySelectorAll('.quantity-value').forEach(el => el.textContent = '0');
+            document.querySelectorAll('.color-option').forEach(el => el.classList.remove('selected'));
+            renderBouquet();
+            updateTotalPrice();
+        }
+
+        function clearBouquet() {
+            bouquet = [];
+            selectedPackaging = null;
+            packagingPrice = 0;
+            renderBouquet();
+            updateTotalPrice();
+            document.querySelectorAll('.packaging-option').forEach(o => o.classList.remove('selected'));
+            document.querySelectorAll('.quantity-value').forEach(el => el.textContent = '0');
+            document.querySelectorAll('.color-option').forEach(el => el.classList.remove('selected'));
+        }
+
+        function addCustomFlower() {
+            const name = document.getElementById('customName').value.trim();
+            const color = document.getElementById('customColor').value.trim() || '#FF69B4';
+            const price = parseInt(document.getElementById('customPrice').value) || 100;
+            const quantity = parseInt(document.getElementById('customQuantity').value) || 1;
+            if (!name) return showNotification('Введите название!', 'warning');
+            if (color && !/^#[0-9A-F]{6}$/i.test(color)) return showNotification('Цвет: #RRGGBB', 'warning');
+            
+            const image = 'images/eucalyptus.jpg'; // fallback image
+            bouquet.push({ name, image, color, quantity, price });
+            renderBouquet();
+            updateTotalPrice();
+            showNotification(`Цветок "${name}" добавлен!`, 'success');
+            
+            document.getElementById('customName').value = '';
+            document.getElementById('customColor').value = '';
+            document.getElementById('customPrice').value = '100';
+            document.getElementById('customQuantity').value = '1';
+        }
+
+        function showNotification(msg, type = 'success') {
+            const n = document.getElementById('notification');
+            n.textContent = msg;
+            n.className = `notification ${type} show`;
+            setTimeout(() => n.classList.remove('show'), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
